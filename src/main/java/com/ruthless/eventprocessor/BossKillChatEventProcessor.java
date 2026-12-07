@@ -30,7 +30,7 @@ public class BossKillChatEventProcessor {
     private static final String TEAM_SIZES = "(?<teamsize>\\d+(?:\\+|-\\d+)? players?|Solo)";
     private static final Pattern RAIDS_PB_PATTERN = Pattern.compile("<col=ef20ff>Congratulations - your raid is complete!</col><br>Team size: <col=ff0000>" + TEAM_SIZES + "</col> Duration:</col> <col=ff0000>(?<pb>[0-9:]+(?:\\.[0-9]+)?)</col> \\(new personal best\\)</col>");
     private static final Pattern RAIDS_DURATION_PATTERN = Pattern.compile("<col=ef20ff>Congratulations - your raid is complete!</col><br>Team size: <col=ff0000>" + TEAM_SIZES + "</col> Duration:</col> <col=ff0000>(?<time>[0-9:.]+)</col> Personal best: </col><col=ff0000>(?<pb>[0-9:]+(?:\\.[0-9]+)?)</col>");
-    private static final Pattern TFA_RAID_DURATION_PATTERN = Pattern.compile("The Fractured Archive: Total completion time: (?:<col=[0-9a-f]{6}>|@.+?@)(?<time>[0-9:.]+)</col>\\. Personal best: (?:<col=ff0000>|@.+?@)?(?<pb>[0-9:]+(?:\\\\.[0-9]+)?)");
+    private static final Pattern TFA_RAID_DURATION_PATTERN = Pattern.compile("The Fractured Archive: Total completion time: (?:<col=[0-9a-f]{6}>|@.+?@)(?<time>[0-9:.]+)</col>\\. Personal best: (?:<col=[0-9a-f]{6}>|@.+?@)?(?<pb>[0-9:]+(?:\\.[0-9]+)?)");
     private static final Pattern TFA_PB_PATTERN = Pattern.compile("The Fractured Archive: Total completion time: (?:<col=[0-9a-f]{6}>|@.+?@)(?<pb>[0-9:.]+)</col> \\(new personal best\\)");
     private static final long FIVE_SECONDS_MILLIS = 5000L;
 
