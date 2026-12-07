@@ -24,8 +24,7 @@ import static java.util.Map.entry;
 @Slf4j
 public class DonationChatEventProcessor {
 
-    private static final Pattern DONATION_PATTERN = Pattern.compile("(?<person>.+?) has deposited (?<amount>[0-9,]+) coins into the coffer.");
-
+    private static final Pattern DONATION_PATTERN = Pattern.compile("<int_0=(?<amount>[0-9]+)>(?<person>.+?) has deposited <int_0:spacer> coins into the coffer.");
 
     private @Inject RuthlessClient ruthlessClient;
     private @Inject Client client;
@@ -43,7 +42,7 @@ public class DonationChatEventProcessor {
         if (matcher.find()) {
             log.debug("donation pattern found");
             String person = matcher.group("person");
-            long amount = Long.parseLong(matcher.group("amount").replaceAll(",",""));
+            long amount = Long.parseLong(matcher.group("amount"));
             log.debug("Amount: {}", amount);
             log.debug("Person donating: {}", person);
             if (client.getLocalPlayer() != null && person.equalsIgnoreCase(client.getLocalPlayer().getName())) {
