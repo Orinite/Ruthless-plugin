@@ -16,11 +16,12 @@ import net.runelite.client.game.ItemManager;
 import net.runelite.client.game.ItemStack;
 import net.runelite.client.plugins.chatcommands.ChatCommandsPlugin;
 import net.runelite.client.plugins.loottracker.LootReceived;
-import org.apache.commons.lang3.StringUtils;
 
 import javax.inject.Inject;
 import java.util.*;
 import java.util.stream.Collectors;
+
+import static com.ruthless.utils.RaidUtils.cleanBossName;
 
 @Slf4j
 public class LootReceivedProcessor {
@@ -52,6 +53,7 @@ public class LootReceivedProcessor {
             );
             Collection<String> groupMembers = RaidUtils.getBossParty(client, lootReceived.getName());
             metadata.put("players", groupMembers);
+            updateRaidMetadata(lootReceived.getName(),metadata);
             LootDropSubmission request = LootDropSubmission.builder()
                     .sourceName(lootReceived.getName())
                     .world(client.getWorld())
@@ -75,21 +77,7 @@ public class LootReceivedProcessor {
         return 0;
     }
 
-    /**
-     * @param boss {@link LootReceived#getName()}
-     * @return lowercase boss name that {@link ChatCommandsPlugin} uses during serialization
-     */
-    private static String cleanBossName(String boss) {
-        if ("The Gauntlet".equalsIgnoreCase(boss) || "Crystalline Hunllef".equals(boss)) return "gauntlet";
-        if ("Corrupted Hunllef".equals(boss)) return "corrupted gauntlet";
-        if ("The Leviathan".equalsIgnoreCase(boss)) return "leviathan";
-        if ("The Whisperer".equalsIgnoreCase(boss)) return "whisperer";
-        if ("The Hueycoatl".equalsIgnoreCase(boss)) return "hueycoatl";
-        if (boss.startsWith("Barrows")) return "barrows chests";
-        if (boss.endsWith("Tempoross)")) return "tempoross";
-        if (boss.endsWith("Wintertodt)")) return "wintertodt";
-        return StringUtils.remove(boss.toLowerCase(), ':');
-    }
+
 
 
     @Subscribe
@@ -115,6 +103,30 @@ public class LootReceivedProcessor {
             }
         }
         return false;
+    }
+
+    private void updateRaidMetadata(String sourceName, Map<String, Object> metadata) {
+        if (ConfigUtils.isPluginDisabled(configManager, RL_CHAT_CMD_PLUGIN_NAME)) {
+            return;
+        }
+        if (sourceName.equalsIgnoreCase("chambers of xeric")) {
+            metadata.put("killcounts",
+                    List.of(
+                            Map.of("cox_kc", configManager.getRSProfileConfiguration("killcount", cleanBossName("Chambers of Xeric"), int.class)),
+                            "cm_kc", configManager.getRSProfileConfiguration("killcount", cleanBossName("Chambers of Xeric Challenge Mode"), int.class)));
+        }
+        if (sourceName.equalsIgnoreCase("theatre of blood")) {
+            metadata.put("killcounts",
+                    List.of(
+                            Map.of("tob_kc", configManager.getRSProfileConfiguration("killcount", cleanBossName("Theatre of Blood"), int.class)),
+                            "hmt_kc", configManager.getRSProfileConfiguration("killcount", cleanBossName("Theatre of Blood Hard Mode"), int.class)));
+        }
+        if (sourceName.equalsIgnoreCase("tombs of amascut")) {
+            metadata.put("killcounts",
+                    List.of(
+                            Map.of("toa_kc", configManager.getRSProfileConfiguration("killcount", cleanBossName("Tombs of Amascut"), int.class)),
+                            "toa_expert_kc", configManager.getRSProfileConfiguration("killcount", cleanBossName("Tombs of Amascut Expert Mode"), int.class)));
+        }
     }
 
 }
