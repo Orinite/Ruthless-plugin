@@ -24,7 +24,7 @@ import static java.util.Map.entry;
 @Slf4j
 public class DonationChatEventProcessor {
 
-    private static final Pattern DONATION_PATTERN = Pattern.compile("(?<person>.+?) has deposited (?<amount>[0-9,]+) coins into the coffer.");
+    private static final Pattern DONATION_PATTERN = Pattern.compile("<int_0=(?<amount>[0-9]+)>(?<person>.+?) has deposited <int_0:spacer> coins into the coffer.");
 
 
     private @Inject RuthlessClient ruthlessClient;
